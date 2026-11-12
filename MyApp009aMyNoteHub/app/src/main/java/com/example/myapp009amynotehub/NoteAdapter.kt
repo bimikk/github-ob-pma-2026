@@ -32,6 +32,10 @@ class NoteAdapter(
         holder.binding.tvNoteTitle.text = note.title
         holder.binding.tvNoteContent.text = note.content
 
+        // verze 2 – zobrazení kategorie a data vytvoření
+        holder.binding.tvNoteCategory.text = note.category
+        holder.binding.tvNoteDate.text = context.formatCreatedAt(note.createdAt)
+
         holder.binding.ivEdit.setOnClickListener { onEditClick(note) }
         holder.binding.ivDelete.setOnClickListener { onDeleteClick(note) }
         holder.binding.root.setOnClickListener { onEditClick(note) }

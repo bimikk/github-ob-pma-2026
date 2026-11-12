@@ -11,5 +11,11 @@ import androidx.room.PrimaryKey
 data class Note(
     @PrimaryKey(autoGenerate = true) val id: Int = 0, // ID poznámky, generuje se automaticky
     val title: String,                                // název poznámky
-    val content: String                               // obsah poznámky
+    val content: String,                              // obsah poznámky
+
+    // verze 2 – nový atribut 1: časové razítko vytvoření
+    val createdAt: Long = System.currentTimeMillis(),
+
+    // verze 2 – nový atribut 2: kategorie
+    val category: String = Categories.DEFAULT
 )

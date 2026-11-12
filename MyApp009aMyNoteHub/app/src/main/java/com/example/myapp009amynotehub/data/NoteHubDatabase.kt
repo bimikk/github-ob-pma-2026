@@ -9,7 +9,7 @@ import androidx.room.RoomDatabase
  */
 @Database(
     entities = [Note::class],
-    version = 1,
+    version = 2, // verze 2: přibyly sloupce createdAt a category
     exportSchema = false
 )
 abstract class NoteHubDatabase : RoomDatabase() {

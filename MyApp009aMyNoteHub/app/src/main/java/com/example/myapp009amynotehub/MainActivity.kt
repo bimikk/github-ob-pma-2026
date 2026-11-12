@@ -13,6 +13,7 @@ import com.example.myapp009amynotehub.data.NoteHubDatabaseInstance
 import com.example.myapp009amynotehub.databinding.ActivityMainBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
@@ -50,11 +51,30 @@ class MainActivity : AppCompatActivity() {
         binding.recyclerViewNotes.layoutManager = LinearLayoutManager(this)
         binding.recyclerViewNotes.adapter = adapter
 
-        // Pozorování dat z Room přes Flow – při každé změně v DB se seznam překreslí
+        // --- Vyhledávání v poznámkách ---
+        // Text ze SearchView držíme ve StateFlow
+        val searchQuery = MutableStateFlow("")
+
+        binding.searchViewNotes.setOnQueryTextListener(object : android.widget.SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean = false
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                searchQuery.value = newText.orEmpty().trim()
+                return true
+            }
+        })
+
+        // Jeden collector: při změně textu se zruší předchozí dotaz (collectLatest)
+        // a začne se sledovat buď celý seznam, nebo výsledky hledání.
+        // Oba dotazy vrací Flow z Room → seznam se překreslí i při každé změně v DB.
         lifecycleScope.launch {
-            noteDao.getAllNotes().collectLatest { notes ->
-                adapter.submitList(notes)
-                binding.tvEmpty.isVisible = notes.isEmpty()
+            searchQuery.collectLatest { text ->
+                val flow = if (text.isEmpty()) noteDao.getAllNotes() else noteDao.searchNotes(text)
+                flow.collectLatest { notes ->
+                    adapter.submitList(notes)
+                    binding.tvEmpty.setText(if (text.isEmpty()) R.string.empty_list else R.string.empty_search)
+                    binding.tvEmpty.isVisible = notes.isEmpty()
+                }
             }
         }
     }

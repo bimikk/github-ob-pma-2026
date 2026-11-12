@@ -40,3 +40,11 @@ Repozitář s úkoly z předmětu Programování mobilních aplikací – Ondře
   - [MyApp008aSharedPref](MyApp008aSharedPref) – SharedPreferences, `commit()` a `Thread.sleep(3000)` na hlavním vlákně → aplikace během ukládání zamrzne.
   - [MyApp008bDataStore](MyApp008bDataStore) – Jetpack DataStore, coroutine s `delay(3000)` → UI reaguje, potvrzení přes Snackbar s tlačítkem Zpět.
   - **Návazný úkol:** počítadlo kliknutí „test reflexů“, na kterém je rozdíl blokujícího a neblokujícího ukládání vidět.
+
+## 7. cvičení (12. 11. 2026)
+
+- **Úkol 009:** [MyApp009aMyNoteHub](MyApp009aMyNoteHub) – poznámkový blok s databází **Room**.
+  - CRUD poznámek (Entity, DAO, Database, singleton), seznam v RecyclerView sledující `Flow`.
+  - Mazání s potvrzovacím dialogem, zobrazení ID poznámky.
+  - Nové atributy datum vytvoření a kategorie + **migrace DB 1 → 2** ověřená bez odinstalace aplikace.
+  - Fulltextové vyhledávání v názvu i obsahu.

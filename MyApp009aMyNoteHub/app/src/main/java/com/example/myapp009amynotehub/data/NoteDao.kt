@@ -26,6 +26,17 @@ interface NoteDao {
     @Query("SELECT * FROM note_table WHERE id = :id")
     suspend fun getNoteById(id: Int): Note?
 
+    // SEARCH – hledá zadaný řetězec v názvu nebo obsahu
+    @Query(
+        """
+        SELECT * FROM note_table
+        WHERE title LIKE '%' || :search || '%'
+           OR content LIKE '%' || :search || '%'
+        ORDER BY id DESC
+        """
+    )
+    fun searchNotes(search: String): Flow<List<Note>>
+
     // UPDATE – uloží změny existující poznámky
     @Update
     suspend fun update(note: Note)

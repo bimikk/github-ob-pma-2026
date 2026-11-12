@@ -47,6 +47,30 @@
             android:importantForAutofill="no"
             android:inputType="textMultiLine|textCapSentences" />
 
+        <!-- Kategorie (verze 2) -->
+        <TextView
+            android:id="@+id/labelCategory"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:text="@string/label_category"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/spinnerCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Datum vytvoření – jen informace -->
+        <TextView
+            android:id="@+id/textCreatedAtInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:text="Vytvořeno: ---"
+            android:textColor="?android:attr/textColorSecondary" />
+
         <Button
             android:id="@+id/btnSaveChanges"
             android:layout_width="match_parent"
