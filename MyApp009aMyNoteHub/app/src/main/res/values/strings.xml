@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">MyNoteHub</string>
+
+    <!-- Hlavní obrazovka -->
+    <string name="main_title">Moje poznámky</string>
+    <string name="empty_list">Zatím žádné poznámky.\nPřidej první tlačítkem +</string>
+    <string name="add_note">Přidat poznámku</string>
+    <string name="edit_note">Upravit poznámku</string>
+    <string name="delete_note">Smazat poznámku</string>
+    <string name="note_id_short">#%1$d</string>
+
+    <!-- Mazání -->
+    <string name="delete_question">Opravdu chcete smazat tuto poznámku?</string>
+    <string name="yes">ANO</string>
+    <string name="no">NE</string>
+
+    <!-- Přidání / editace -->
+    <string name="add_title">Nová poznámka</string>
+    <string name="edit_title">Úprava poznámky</string>
+    <string name="note_id_label">ID poznámky: %1$d</string>
+    <string name="hint_title">Název poznámky</string>
+    <string name="hint_content">Obsah poznámky</string>
+    <string name="save_note">Uložit poznámku</string>
+    <string name="save_changes">Uložit změny</string>
+    <string name="fill_both">Vyplň název i obsah</string>
+</resources>
