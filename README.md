@@ -48,3 +48,4 @@ Repozitář s úkoly z předmětu Programování mobilních aplikací – Ondře
   - Mazání s potvrzovacím dialogem, zobrazení ID poznámky.
   - Nové atributy datum vytvoření a kategorie + **migrace DB 1 → 2** ověřená bez odinstalace aplikace.
   - Fulltextové vyhledávání v názvu i obsahu.
+  - **Verze 3:** štítky (migrace DB 2 → 3), filtrování podle kategorie a štítku, dvojjazyčnost CZ / EN s přepínačem v aplikaci.

@@ -1,7 +1,6 @@
 package com.example.myapp009amynotehub
 
 import android.os.Bundle
-import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -28,9 +27,8 @@ class AddNoteActivity : AppCompatActivity() {
         val noteDao = NoteHubDatabaseInstance.getDatabase(this).noteDao()
 
         // ---------- Kategorie (Spinner) ----------
-        val categoryAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, Categories.all)
-        categoryAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerCategory.adapter = categoryAdapter
+        // texty v aktuálním jazyce, do DB se ukládá klíč (Categories.keys)
+        binding.spinnerCategory.adapter = spinnerAdapter(Categories.labels(this))
 
         // ---------- Datum vytvoření (jen informace) ----------
         val now = System.currentTimeMillis()
@@ -40,14 +38,21 @@ class AddNoteActivity : AppCompatActivity() {
         binding.btnSaveNote.setOnClickListener {
             val title = binding.editTextTitle.text.toString().trim()
             val content = binding.editTextContent.text.toString().trim()
-            val category = binding.spinnerCategory.selectedItem.toString()
+            val category = Categories.keys[binding.spinnerCategory.selectedItemPosition]
+            val tag = normalizeTag(binding.editTextTag.text.toString())
 
             if (title.isEmpty() || content.isEmpty()) {
                 Toast.makeText(this, R.string.fill_both, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            val note = Note(title = title, content = content, category = category, createdAt = now)
+            val note = Note(
+                title = title,
+                content = content,
+                category = category,
+                createdAt = now,
+                tag = tag
+            )
 
             lifecycleScope.launch {
                 // zápis do DB na IO vlákně – UI se nezablokuje

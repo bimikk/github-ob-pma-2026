@@ -48,11 +48,26 @@
                     android:textColor="?attr/colorOnSecondaryContainer"
                     android:textSize="11sp" />
 
+                <!-- Štítek (verze 3) -->
+                <TextView
+                    android:id="@+id/tvNoteTag"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_tag"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="1dp"
+                    android:text="#tag"
+                    android:textColor="?attr/colorOnTertiaryContainer"
+                    android:textSize="11sp" />
+
                 <TextView
                     android:id="@+id/tvNoteDate"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
                     android:text="12.11.2026 11:30"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="11sp" />

@@ -37,6 +37,23 @@ interface NoteDao {
     )
     fun searchNotes(search: String): Flow<List<Note>>
 
+    // FILTER (verze 3) – hledání + kategorie + štítek v jednom dotazu.
+    // Prázdný text / NULL znamená „nefiltrovat“.
+    @Query(
+        """
+        SELECT * FROM note_table
+        WHERE (:search = '' OR title LIKE '%' || :search || '%' OR content LIKE '%' || :search || '%')
+          AND (:category IS NULL OR category = :category)
+          AND (:tag IS NULL OR tag = :tag)
+        ORDER BY id DESC
+        """
+    )
+    fun filterNotes(search: String, category: String?, tag: String?): Flow<List<Note>>
+
+    // Všechny použité štítky (pro filtr na hlavní obrazovce)
+    @Query("SELECT DISTINCT tag FROM note_table WHERE tag != '' ORDER BY tag")
+    fun getAllTags(): Flow<List<String>>
+
     // UPDATE – uloží změny existující poznámky
     @Update
     suspend fun update(note: Note)

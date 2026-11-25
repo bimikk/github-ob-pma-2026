@@ -27,6 +27,28 @@ object NoteHubDatabaseInstance {
         }
     }
 
+    /**
+     * MIGRACE z verze 2 na 3:
+     * - nový sloupec tag (TEXT, prázdný = bez štítku),
+     * - převod kategorií z českých textů na jazykově neutrální klíče
+     *   (kvůli dvojjazyčnosti – text se překládá až v UI).
+     */
+    private val MIGRATION_2_3 = object : Migration(2, 3) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE note_table ADD COLUMN tag TEXT NOT NULL DEFAULT ''")
+            db.execSQL(
+                """
+                UPDATE note_table SET category = CASE category
+                    WHEN 'Škola' THEN 'school'
+                    WHEN 'Práce' THEN 'work'
+                    WHEN 'Osobní' THEN 'personal'
+                    ELSE 'general'
+                END
+                """
+            )
+        }
+    }
+
     /** Vrátí instanci databáze, při prvním volání ji vytvoří. */
     fun getDatabase(context: Context): NoteHubDatabase {
         return INSTANCE ?: synchronized(this) {
@@ -35,7 +57,7 @@ object NoteHubDatabaseInstance {
                 NoteHubDatabase::class.java,
                 "notehub_database"
             )
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .build()
             INSTANCE = instance
             instance

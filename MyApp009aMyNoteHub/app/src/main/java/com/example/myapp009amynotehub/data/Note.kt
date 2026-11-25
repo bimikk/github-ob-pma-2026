@@ -16,6 +16,9 @@ data class Note(
     // verze 2 – nový atribut 1: časové razítko vytvoření
     val createdAt: Long = System.currentTimeMillis(),
 
-    // verze 2 – nový atribut 2: kategorie
-    val category: String = Categories.DEFAULT
+    // verze 2 – nový atribut 2: kategorie (od verze 3 jazykově neutrální klíč, např. "school")
+    val category: String = Categories.DEFAULT,
+
+    // verze 3 – nový atribut 3: štítek (jedno slovo bez #, prázdný = bez štítku)
+    val tag: String = ""
 )

@@ -16,7 +16,19 @@
         android:text="@string/main_title"
         android:textAppearance="?attr/textAppearanceHeadlineSmall"
         android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/btnLanguage"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnLanguage" />
+
+    <!-- Přepínač jazyka CZ / EN (verze 3) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnLanguage"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="0dp"
+        android:text="EN"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Vyhledávání (verze 2) – přichycené pod nadpis -->
@@ -29,7 +41,26 @@
         android:queryHint="@string/search_hint"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+        app:layout_constraintTop_toBottomOf="@id/btnLanguage" />
+
+    <!-- Filtry podle kategorie a štítku (verze 3) -->
+    <Spinner
+        android:id="@+id/spinnerFilterCategory"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        app:layout_constraintEnd_toStartOf="@id/spinnerFilterTag"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/searchViewNotes" />
+
+    <Spinner
+        android:id="@+id/spinnerFilterTag"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/spinnerFilterCategory"
+        app:layout_constraintTop_toTopOf="@id/spinnerFilterCategory" />
 
     <!-- Seznam poznámek -->
     <androidx.recyclerview.widget.RecyclerView
@@ -43,7 +74,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/searchViewNotes" />
+        app:layout_constraintTop_toBottomOf="@id/spinnerFilterCategory" />
 
     <!-- Prázdný stav -->
     <TextView

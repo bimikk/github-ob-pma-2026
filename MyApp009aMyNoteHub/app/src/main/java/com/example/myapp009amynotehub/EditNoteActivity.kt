@@ -1,7 +1,6 @@
 package com.example.myapp009amynotehub
 
 import android.os.Bundle
-import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -35,9 +34,7 @@ class EditNoteActivity : AppCompatActivity() {
         noteDao = NoteHubDatabaseInstance.getDatabase(this).noteDao()
 
         // Kategorie – stejný Spinner jako při přidání
-        val categoryAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, Categories.all)
-        categoryAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerCategory.adapter = categoryAdapter
+        binding.spinnerCategory.adapter = spinnerAdapter(Categories.labels(this))
 
         // ID poznámky z Intentu (navazující úkol 15.2 – zobrazení ID)
         val noteId = intent.getIntExtra(EXTRA_NOTE_ID, -1)
@@ -53,7 +50,8 @@ class EditNoteActivity : AppCompatActivity() {
             note = loaded
             binding.etEditTitle.setText(loaded.title)
             binding.etEditContent.setText(loaded.content)
-            binding.spinnerCategory.setSelection(Categories.all.indexOf(loaded.category).coerceAtLeast(0))
+            binding.spinnerCategory.setSelection(Categories.keys.indexOf(loaded.category).coerceAtLeast(0))
+            binding.etEditTag.setText(loaded.tag)
             binding.textCreatedAtInfo.text = getString(R.string.created_at, formatCreatedAt(loaded.createdAt))
         }
 
@@ -61,7 +59,8 @@ class EditNoteActivity : AppCompatActivity() {
             val original = note ?: return@setOnClickListener
             val title = binding.etEditTitle.text.toString().trim()
             val content = binding.etEditContent.text.toString().trim()
-            val category = binding.spinnerCategory.selectedItem.toString()
+            val category = Categories.keys[binding.spinnerCategory.selectedItemPosition]
+            val tag = normalizeTag(binding.etEditTag.text.toString())
 
             if (title.isEmpty() || content.isEmpty()) {
                 Toast.makeText(this, R.string.fill_both, Toast.LENGTH_SHORT).show()
@@ -69,7 +68,7 @@ class EditNoteActivity : AppCompatActivity() {
             }
 
             // copy() zachová ID i datum vytvoření → Room aktualizuje správný řádek
-            val updated = original.copy(title = title, content = content, category = category)
+            val updated = original.copy(title = title, content = content, category = category, tag = tag)
 
             lifecycleScope.launch {
                 withContext(Dispatchers.IO) { noteDao.update(updated) }

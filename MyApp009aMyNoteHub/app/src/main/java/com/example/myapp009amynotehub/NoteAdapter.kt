@@ -2,7 +2,9 @@ package com.example.myapp009amynotehub
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
+import com.example.myapp009amynotehub.data.Categories
 import com.example.myapp009amynotehub.data.Note
 import com.example.myapp009amynotehub.databinding.ItemNoteBinding
 
@@ -32,9 +34,13 @@ class NoteAdapter(
         holder.binding.tvNoteTitle.text = note.title
         holder.binding.tvNoteContent.text = note.content
 
-        // verze 2 – zobrazení kategorie a data vytvoření
-        holder.binding.tvNoteCategory.text = note.category
+        // verze 2 – kategorie (od v3 přeložená podle jazyka) a datum vytvoření
+        holder.binding.tvNoteCategory.text = Categories.label(context, note.category)
         holder.binding.tvNoteDate.text = context.formatCreatedAt(note.createdAt)
+
+        // verze 3 – štítek
+        holder.binding.tvNoteTag.isVisible = note.tag.isNotEmpty()
+        holder.binding.tvNoteTag.text = context.getString(R.string.tag_format, note.tag)
 
         holder.binding.ivEdit.setOnClickListener { onEditClick(note) }
         holder.binding.ivDelete.setOnClickListener { onDeleteClick(note) }

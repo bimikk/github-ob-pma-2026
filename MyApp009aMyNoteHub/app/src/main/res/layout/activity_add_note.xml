@@ -56,6 +56,17 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp" />
 
+        <!-- Štítek (verze 3) -->
+        <EditText
+            android:id="@+id/editTextTag"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:hint="@string/hint_tag"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:maxLines="1" />
+
         <!-- Datum vytvoření – jen informace -->
         <TextView
             android:id="@+id/textCreatedAtInfo"
