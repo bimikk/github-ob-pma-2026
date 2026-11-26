@@ -49,3 +49,10 @@ Repozitář s úkoly z předmětu Programování mobilních aplikací – Ondře
   - Nové atributy datum vytvoření a kategorie + **migrace DB 1 → 2** ověřená bez odinstalace aplikace.
   - Fulltextové vyhledávání v názvu i obsahu.
   - **Verze 3:** štítky (migrace DB 2 → 3), filtrování podle kategorie a štítku, dvojjazyčnost CZ / EN s přepínačem v aplikaci.
+
+## 8. cvičení (26. 11. 2026)
+
+- **Úkol 010:** [MyApp010aSharedTaskList](MyApp010aSharedTaskList) – sdílený seznam úkolů ve **Firebase Cloud Firestore**.
+  - CRUD nad kolekcí `tasks_2026`, realtime synchronizace přes `addSnapshotListener` (ověřeno změnou přímo ve Firebase konzoli).
+  - Notifikace při dokončení úkolu a při novém úkolu (kanál, oprávnění `POST_NOTIFICATIONS`).
+  - `google-services.json` není v repozitáři (`.gitignore`).

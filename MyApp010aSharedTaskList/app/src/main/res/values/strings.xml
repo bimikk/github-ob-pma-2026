@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Sdílené úkoly</string>
+    <string name="main_title">Sdílený seznam úkolů</string>
+    <string name="summary">Hotovo %1$d z %2$d</string>
+    <string name="hint_task">Nový úkol…</string>
+    <string name="add">Přidat</string>
+    <string name="delete">Smazat úkol</string>
+    <string name="empty">Seznam je prázdný.\nPřidej první úkol.</string>
+    <string name="empty_title">Napiš text úkolu</string>
+    <string name="added_from">přidáno z: %1$s</string>
+    <string name="error">Chyba Firestore: %1$s</string>
+
+    <!-- Notifikace -->
+    <string name="channel_name">Úkoly</string>
+    <string name="notif_done_title">Úkol dokončen</string>
+    <string name="notif_done_text">Úkol „%1$s“ byl označen jako hotový.</string>
+    <string name="notif_new_title">Nový úkol</string>
+    <string name="notif_new_text">„%1$s“ (přidáno z: %2$s)</string>
+</resources>
